@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthTrack | Water Tracker</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="water">
+    <header class="site-header sticky-top shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">
+            <span class="brand-mark">HT</span> HealthTrack
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Mở menu điều hướng"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Trang chủ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="bmi.html">BMI</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="bmr_tdee.html">BMR/TDEE</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="diet.html">Dinh dưỡng</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="workout.html">Tập luyện</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="watertracker.html">Nước</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="history.html">Lịch sử</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact-faq.html">FAQ & Liên hệ</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="py-5">
+      <div class="container">
+        <div class="page-title text-center mb-4">
+          <span class="eyebrow text-primary fw-semibold">Water Tracker</span>
+          <h1 class="fw-bold">Theo dõi lượng nước uống hôm nay</h1>
+          <p class="text-secondary">
+            Chạm vào từng cốc để cập nhật lượng nước và hoàn thành mục tiêu
+            2000ml.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-4 text-center">
+              <div class="water-bottle mx-auto mb-4">
+                <div class="water-fill" id="waterFill"></div>
+              </div>
+              <h2 class="fw-bold mb-2" id="waterPercent">0%</h2>
+              <p class="text-secondary mb-4" id="waterText">
+                Bạn đã uống được 0% mục tiêu hôm nay
+              </p>
+              <div class="progress" style="height: 18px">
+                <div
+                  class="progress-bar bg-primary"
+                  role="progressbar"
+                  id="waterProgress"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-4">
+              <h2 class="fw-bold mb-3">Thêm lượng nước</h2>
+              <div class="d-grid gap-3">
+                <button
+                  class="btn btn-outline-primary btn-lg cup-btn"
+                  data-amount="100"
+                >
+                  100 ml
+                </button>
+                <button
+                  class="btn btn-outline-primary btn-lg cup-btn"
+                  data-amount="250"
+                >
+                  250 ml
+                </button>
+                <button
+                  class="btn btn-outline-primary btn-lg cup-btn"
+                  data-amount="500"
+                >
+                  500 ml
+                </button>
+              </div>
+              <p class="text-secondary mt-4">Mục tiêu: 2000 ml mỗi ngày.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer py-4 bg-white border-top">
+      <div class="container text-center">
+        <p class="mb-1">
+          Email liên hệ:
+          <a href="mailto:hello@healthtrack.vn">hello@healthtrack.vn</a>
+        </p>
+        <div class="social-links mb-2">
+          <a href="#" class="me-3 text-decoration-none">Facebook</a>
+          <a href="#" class="text-decoration-none">X (Twitter)</a>
+        </div>
+        <p class="text-muted mb-0">
+          © 2026 HealthTrack. Tất cả quyền được bảo lưu.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

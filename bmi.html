@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthTrack | BMI Tracker</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="bmi">
+    <header class="site-header sticky-top shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">
+            <span class="brand-mark">HT</span> HealthTrack
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Mở menu điều hướng"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Trang chủ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="bmi.html">BMI</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="bmr_tdee.html">BMR/TDEE</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="diet.html">Dinh dưỡng</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="workout.html">Tập luyện</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="watertracker.html">Nước</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="history.html">Lịch sử</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact-faq.html">FAQ & Liên hệ</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="py-5">
+      <div class="container">
+        <div class="page-title text-center mb-4">
+          <span class="eyebrow text-primary fw-semibold">BMI Tracker</span>
+          <h1 class="fw-bold">Tính chỉ số BMI của bạn</h1>
+          <p class="text-secondary">
+            Nhập chiều cao, cân nặng và giới tính để biết mức cân nặng hiện tại.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card shadow-sm border-0 p-4">
+              <form id="bmiForm">
+                <div class="mb-3">
+                  <label for="height" class="form-label">Chiều cao (cm)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="height"
+                    min="50"
+                    max="250"
+                    placeholder="VD: 170"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="weight" class="form-label">Cân nặng (kg)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="weight"
+                    min="20"
+                    max="250"
+                    placeholder="VD: 65"
+                    required
+                  />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label d-block">Giới tính</label>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="gender"
+                      id="genderMale"
+                      value="Nam"
+                      checked
+                    />
+                    <label class="form-check-label" for="genderMale">Nam</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="gender"
+                      id="genderFemale"
+                      value="Nữ"
+                    />
+                    <label class="form-check-label" for="genderFemale"
+                      >Nữ</label
+                    >
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  Tính BMI
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="result-card card shadow-sm border-0 p-4 bg-white">
+              <h2 class="fw-bold mb-3">Kết quả BMI</h2>
+              <div id="bmiResult" class="d-none">
+                <div class="mb-3">
+                  <h3 class="display-5 text-primary" id="bmiValue">0</h3>
+                  <p class="lead text-secondary" id="bmiCategory">
+                    Chưa có kết quả
+                  </p>
+                </div>
+                <div class="mb-4">
+                  <div class="bmi-scale-wrapper">
+                    <div class="bmi-scale-labels d-flex text-center mb-2">
+                      <span>Thiếu cân</span>
+                      <span>Bình thường</span>
+                      <span>Thừa cân</span>
+                      <span>Béo phì</span>
+                      <span>Nguy hiểm</span>
+                    </div>
+                    <div class="bmi-scale d-flex rounded-pill overflow-hidden">
+                      <div class="bmi-segment bmi-seg-blue"></div>
+                      <div class="bmi-segment bmi-seg-green"></div>
+                      <div class="bmi-segment bmi-seg-yellow"></div>
+                      <div class="bmi-segment bmi-seg-red"></div>
+                      <div class="bmi-segment bmi-seg-dark"></div>
+                    </div>
+                    <div class="bmi-marker" id="bmiMarker">
+                      <span class="bmi-marker-label">Bạn ở đây</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="bmiEmpty" class="text-secondary">
+                Hãy nhập thông tin và nhấn "Tính BMI" để nhận kết quả.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer py-4 bg-white border-top">
+      <div class="container text-center">
+        <p class="mb-1">
+          Email liên hệ:
+          <a href="mailto:hello@healthtrack.vn">hello@healthtrack.vn</a>
+        </p>
+        <div class="social-links mb-2">
+          <a href="#" class="me-3 text-decoration-none">Facebook</a>
+          <a href="#" class="text-decoration-none">X (Twitter)</a>
+        </div>
+        <p class="text-muted mb-0">
+          © 2026 HealthTrack. Tất cả quyền được bảo lưu.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
